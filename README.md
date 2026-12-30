@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README.zh.md)
 
-Shared React components of the phcp-tech sites. It is installed from GitHub by tag, like `common-library-golang`; it is not published to npm.
+Shared React components and site logic of the phcp-tech sites: `markdown`, `locale` and `theme`. It is installed from GitHub by tag, like `common-library-golang`; it is not published to npm.
 
 ## Install
 
@@ -52,6 +52,65 @@ import { rehypeRaw } from "common-library-react/markdown/raw-html";
 `raw-html` is a separate entry: only pages that import it download the parser (about 49 KB gzip).
 
 External links open in a new tab, internal links use the router, `h2` headings get an id (`slugifyHeading`), images open a preview, and `![](x.mp4)` shows a video. The text styles (headings, tables, code) belong to the site.
+
+## Locale
+
+For sites whose URLs start with a language (`/en/...`, `/zh/...`). Plain TypeScript, without React.
+
+```ts
+import { createLocale } from "common-library-react/locale";
+
+export const { getInitialLocale, setLocaleCookie, getLocaleHref, switchLocalePath } = createLocale({
+  registry: {
+    "en-US": { urlPrefix: "en", bcpPrefix: "en", label: "English" },
+    "zh-Hans": { urlPrefix: "zh", bcpPrefix: "zh", label: "简体中文" },
+  },
+  fallback: "en-US",
+});
+```
+
+| Option | Meaning |
+| --- | --- |
+| `registry` | The languages of the site. The order matters: the first matching `bcpPrefix` wins |
+| `fallback` | Used when neither the cookie nor the browser names a supported language |
+| `cookieKey` | Cookie name, default `app_locale` |
+| `trailingSlash` | Whether the home URL of a language ends with `/`, default `true` |
+
+| Result | Purpose |
+| --- | --- |
+| `localeList`, `localeLabels` | The languages and their display names |
+| `toSupportedLocale(value)` | Turns a URL segment or a language tag into a supported locale |
+| `getInitialLocale()` | Locale of a first visit: cookie → browser → `fallback` |
+| `setLocaleCookie(locale)` | Remembers the locale for one year |
+| `getLocaleHref(locale)` | Home URL of a locale, for example `/zh/` |
+| `getLocaleFromPath(pathname)` | The locale in a path |
+| `isLocalePrefix(segment)` | Whether a URL segment is a supported prefix |
+| `switchLocalePath(pathname, locale)` | The same page in another locale. Path only: the site adds `search` and `hash` |
+
+The texts, the routes and the language menu belong to the site.
+
+## Theme (dark mode)
+
+```tsx
+import { ThemeContext, useTheme, useThemeContext } from "common-library-react/theme";
+
+const theme = useTheme(); // once, in the root layout
+<ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
+
+const { isDarkMode, setIsDarkMode } = useThemeContext(); // in a component
+```
+
+The first render is always light, like the prerendered HTML; the stored choice is read after mount. To keep the page from flashing, the site puts this script in the `<head>` of `index.html`. It uses the same key and class name as the library:
+
+```html
+<script>
+  try {
+    if (localStorage.getItem("app-theme-mode") === "dark") document.documentElement.classList.add("theme-dark");
+  } catch {}
+</script>
+```
+
+The colours (CSS variables under `.theme-dark`) and the button belong to the site.
 
 ## Develop
 

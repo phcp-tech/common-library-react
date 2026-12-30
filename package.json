@@ -1,13 +1,15 @@
 {
   "name": "common-library-react",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Shared React components of the phcp-tech sites",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
+    "./locale": "./src/locale/index.ts",
     "./markdown": "./src/markdown/index.ts",
     "./markdown/raw-html": "./src/markdown/raw-html.ts",
+    "./theme": "./src/theme/index.ts",
     "./package.json": "./package.json"
   },
   "files": [
