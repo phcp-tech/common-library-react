@@ -1,14 +1,16 @@
 # common-library-react
 
-[中文](README.zh.md)
+[English](README.md) | [中文](README.zh.md)
 
 Shared React components of the phcp-tech sites. It is installed from GitHub by tag, like `common-library-golang`; it is not published to npm.
 
 ## Install
 
 ```bash
-npm install github:phcp-tech/common-library-react#v0.1.0
+npm install github:phcp-tech/common-library-react#<tag>
 ```
+
+Replace `<tag>` with a released version, for example `v0.1.0`.
 
 The package ships TypeScript sources and has no build step. A site needs these settings:
 
