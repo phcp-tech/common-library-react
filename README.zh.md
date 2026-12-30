@@ -1,14 +1,16 @@
 # common-library-react
 
-[English](README.md)
+[English](README.md) | [中文](README.zh.md)
 
 phcp-tech 各网站共用的 React 组件。它按标签从 GitHub 安装，与 `common-library-golang` 相同；不发布到 npm。
 
 ## 安装
 
 ```bash
-npm install github:phcp-tech/common-library-react#v0.1.0
+npm install github:phcp-tech/common-library-react#<tag>
 ```
+
+把 `<tag>` 换成已发布的版本，例如 `v0.1.0`。
 
 这个包直接提供 TypeScript 源码，没有构建步骤。网站需要这些设置：
 
