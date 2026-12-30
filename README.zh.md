@@ -73,7 +73,7 @@ export const { getInitialLocale, setLocaleCookie, getLocaleHref, switchLocalePat
 | --- | --- |
 | `registry` | 网站支持的语言。顺序有意义：第一个匹配的 `bcpPrefix` 生效 |
 | `fallback` | Cookie 和浏览器都没有给出支持的语言时使用 |
-| `cookieKey` | Cookie 名称，默认 `app_locale` |
+| `cookieKey` | Cookie 名称，默认 `app-locale` |
 | `trailingSlash` | 语言首页是否以 `/` 结尾，默认 `true` |
 
 | 返回 | 作用 |

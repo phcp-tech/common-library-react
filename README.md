@@ -73,7 +73,7 @@ export const { getInitialLocale, setLocaleCookie, getLocaleHref, switchLocalePat
 | --- | --- |
 | `registry` | The languages of the site. The order matters: the first matching `bcpPrefix` wins |
 | `fallback` | Used when neither the cookie nor the browser names a supported language |
-| `cookieKey` | Cookie name, default `app_locale` |
+| `cookieKey` | Cookie name, default `app-locale` |
 | `trailingSlash` | Whether the home URL of a language ends with `/`, default `true` |
 
 | Result | Purpose |

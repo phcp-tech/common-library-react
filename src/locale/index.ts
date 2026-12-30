@@ -23,7 +23,7 @@ export type LocaleOptions<R extends LocaleRegistry> = {
   registry: R;
   /** Used when neither the cookie nor the browser names a supported locale. */
   fallback: Extract<keyof R, string>;
-  /** Default "app_locale". */
+  /** Default "app-locale". */
   cookieKey?: string;
   /** Whether the home URL of a locale ends with a slash ("/en/"). Default true. */
   trailingSlash?: boolean;
@@ -35,7 +35,7 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
 export function createLocale<const R extends LocaleRegistry>({
   registry,
   fallback,
-  cookieKey = "app_locale",
+  cookieKey = "app-locale",
   trailingSlash = true,
 }: LocaleOptions<R>) {
   type Locale = Extract<keyof R, string>;

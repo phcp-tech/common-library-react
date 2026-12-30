@@ -1,7 +1,7 @@
 {
   "name": "common-library-react",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shared React components of the phcp-tech sites",
   "license": "Apache-2.0",
   "type": "module",

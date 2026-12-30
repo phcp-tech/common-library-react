@@ -9,7 +9,7 @@ const locale = createLocale({ registry, fallback: "en-US" });
 
 beforeEach(() => {
   vi.restoreAllMocks();
-  document.cookie = "app_locale=; max-age=0; path=/";
+  document.cookie = "app-locale=; max-age=0; path=/";
 });
 
 describe("createLocale", () => {
@@ -43,7 +43,7 @@ describe("createLocale", () => {
 
   it.each(["fr-FR", "%E0%A4%A"])("ignores the cookie value %s", (value) => {
     vi.spyOn(navigator, "languages", "get").mockReturnValue(["zh-CN"]);
-    document.cookie = `app_locale=${value}; path=/`;
+    document.cookie = `app-locale=${value}; path=/`;
 
     expect(locale.getInitialLocale()).toBe("zh-Hans");
   });
