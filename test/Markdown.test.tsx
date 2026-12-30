@@ -1,8 +1,8 @@
-import rehypeRaw from "rehype-raw";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Markdown } from "../src/markdown/index";
+import { rehypeRaw } from "../src/markdown/raw-html";
 
 describe("Markdown", () => {
   it("opens image previews from the keyboard and restores focus after escape", async () => {

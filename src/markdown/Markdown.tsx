@@ -7,8 +7,8 @@
  *   remark-gfm       → parse GitHub Flavoured Markdown (tables, task lists,
  *                       strikethrough, autolinks)
  *   rawHtmlPlugin    → optional: rehype-raw, parses HTML such as <sup> inside the Markdown.
- *                       Without it HTML tags are dropped. It is a prop, so only the pages
- *                       that need it download the parser
+ *                       Without it HTML tags are dropped. It is a prop with its own entry
+ *                       (./raw-html), so only the pages that need it download the parser
  *   rehype-sanitize  → strip dangerous HTML; custom schema extends the
  *                       default allowlist to include GFM table elements,
  *                       task-list checkboxes, images, and className attributes.
@@ -55,7 +55,7 @@ export type MarkdownProps = {
   copyLabels?: { copy: string; copied: string };
   /** Texts of the footnote list (`[^1]`); English when not given. */
   footnoteLabels?: { footnotes: string; backToReference: string };
-  /** Rehype plugin that parses HTML inside the Markdown; its output is still sanitised. */
+  /** `rehypeRaw` from `common-library-react/markdown/raw-html`: parses HTML inside the Markdown; its output is still sanitised. */
   rawHtmlPlugin?: Pluggable;
 };
 
