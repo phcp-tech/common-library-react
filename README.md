@@ -38,7 +38,18 @@ import { Markdown } from "common-library-react/markdown";
 | `className` | class of the wrapping `<div>` |
 | `copyLabels` | `{ copy, copied }`; adds a copy button to code blocks |
 | `footnoteLabels` | `{ footnotes, backToReference }`; texts of the footnote list (`[^1]`). English when not given |
-| `rawHtmlPlugin` | `rehype-raw`; shows allowed HTML such as `<sup>`. Without it HTML tags are dropped. The site installs `rehype-raw` itself, so only pages that import it download it (about 49 KB gzip) |
+| `rawHtmlPlugin` | `rehypeRaw`; shows allowed HTML such as `<sup>`. Without it HTML tags are dropped |
+
+Text with HTML, such as articles:
+
+```tsx
+import { Markdown } from "common-library-react/markdown";
+import { rehypeRaw } from "common-library-react/markdown/raw-html";
+
+<Markdown source={text} rawHtmlPlugin={rehypeRaw} />
+```
+
+`raw-html` is a separate entry: only pages that import it download the parser (about 49 KB gzip).
 
 External links open in a new tab, internal links use the router, `h2` headings get an id (`slugifyHeading`), images open a preview, and `![](x.mp4)` shows a video. The text styles (headings, tables, code) belong to the site.
 

@@ -38,7 +38,18 @@ import { Markdown } from "common-library-react/markdown";
 | `className` | 外层 `<div>` 的类名 |
 | `copyLabels` | `{ copy, copied }`；给代码块加复制按钮 |
 | `footnoteLabels` | `{ footnotes, backToReference }`；脚注列表（`[^1]`）的文字。不传时为英文 |
-| `rawHtmlPlugin` | 传入 `rehype-raw`，显示允许的 HTML，例如 `<sup>`。不传时 HTML 标签被丢弃。网站自己安装 `rehype-raw`，所以只有导入它的页面才下载（gzip 约 49 KB） |
+| `rawHtmlPlugin` | 传入 `rehypeRaw`，显示允许的 HTML，例如 `<sup>`。不传时 HTML 标签被丢弃 |
+
+含有 HTML 的文本（例如文章）：
+
+```tsx
+import { Markdown } from "common-library-react/markdown";
+import { rehypeRaw } from "common-library-react/markdown/raw-html";
+
+<Markdown source={text} rawHtmlPlugin={rehypeRaw} />
+```
+
+`raw-html` 是单独的入口：只有导入它的页面才下载解析器（gzip 约 49 KB）。
 
 外部链接在新标签页打开，内部链接使用路由，`h2` 标题带有 id（`slugifyHeading`），图片可以放大预览，`![](x.mp4)` 显示视频。文字样式（标题、表格、代码）由网站定义。
 
